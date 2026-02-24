@@ -1,6 +1,12 @@
 
 # RNAseq hands-on session
 
+Before starting, clone this repo:
+```
+git clone https://github.com/lserranor/RNAseq.git
+cd RNAseq
+```
+
 ## 1.Download Raw Data fro SRA:
 
 **NOTE: IN ORDER TO RUN THE EXERCISE IN CLASS WE ARE GOING TO USE A SUBSET OF THE INITIAL FASTQS**
