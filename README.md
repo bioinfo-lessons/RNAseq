@@ -7,7 +7,7 @@ git clone https://github.com/lserranor/RNAseq.git
 cd RNAseq
 ```
 
-## 1.Download Raw Data fro SRA:
+## 1.Download Raw Data fro SRA
 
 **NOTE: IN ORDER TO RUN THE EXERCISE IN CLASS WE ARE GOING TO USE A SUBSET OF THE INITIAL FASTQS**
 
@@ -27,7 +27,7 @@ export PATH=/YOUR_PATH/sratoolkit.3.0.1-ubuntu64/bin/:$PATH
 which fastq-dump
 ```
 
-### Download accession list and use it in a loop for downloading data and tranform it to fastq:
+### Download accession list and use it in a loop for downloading data and tranform it to fastq
 
 for SRAid in $(cat SRR_Acc_List.txt); do echo $SRAid; fastq-dump $SRAid; done
 
@@ -38,7 +38,7 @@ The following files are produced:
 * SRR3480374.fastq (TREATMENT 2): 64635061 reads
 
 
-## 2.Create a conda environment with all the required tools:
+## 2.Create a conda environment with all the required tools
 
 First, create the environment with a fixed Python version (3.9):
 ```
@@ -54,15 +54,26 @@ Then, let's add everything we need:
 * **deeptools**: A set of user-friendly tools for normalization and visualzation of deep-sequencing data:
 * **igv**: Integrative Genomics Viewer. Fast, efficient, scalable visualization tool for genomics data and annotations:
 ```
-mamba install fastqc hisat2 samtools htseq deeptools igv -y
+mamba install fastqc hisat2 samtools htseq deeptools igv multiqc -y
 ```
 
 Now check that you have everything set:
 ```
 conda list
 ```
+## 3. Raw reads QC
+Run FastQC:
+```
+mkdir -p fastqc/raw
+fastqc SRR3480371.subset.fastq SRR3480372.subset.fastq SRR3480373.subset.fastq SRR3480374.subset.fastq -o fastqc/raw
+```
+Aggregate results using MultiQC:
+```
+mkdir -p multiqc/raw
+multiqc fastqc/raw -o multiqc/raw
+```
 
-## 3.Alignment of reads with HISAT2:
+## 4.Alignment of reads with HISAT2
 
 If reference indexing was not previously done:
 ```
@@ -82,7 +93,13 @@ hisat2 --new-summary --summary-file hisat2/SRR3480373.hisat2.summary  --rna-stra
 hisat2 --new-summary --summary-file hisat2/SRR3480374.hisat2.summary  --rna-strandness R --seed 123 --phred33 -p 2 -k 1 -x REF/chr19_GRCh38 -U SRR3480374.subset.fastq -S hisat2/SRR3480374.sam
 ```
 
-## 4.SAMtools: view, sort and index:
+## 5. Alignment QC
+```
+mkdir multiqc/alignment
+multiqc hisat2 -o multiqc/alignment
+```
+
+## 6.SAMtools: view, sort and index:
 ```
 cd hisat2
 samtools view -bS SRR3480371.sam > SRR3480371.bam
@@ -101,7 +118,7 @@ samtools index SRR3480373.sorted.bam
 samtools index SRR3480374.sorted.bam
 ```
 
-## 5.HTseq-count to count reads:
+## 7.HTseq-count to count reads:
 ```
 cd ..
 mkdir -p htseq
@@ -114,7 +131,18 @@ htseq-count --format=bam --stranded=reverse --mode=intersection-nonempty --minaq
 htseq-count --format=bam --stranded=reverse --mode=intersection-nonempty --minaqual=10 --type=exon --idattr=gene_id --additional-attr=gene_name hisat2/SRR3480374.sorted.bam REF/subset_gencode.v38.annotation.gtf > htseq/SRR3480374.htseq
 ```
 
-## 6. BigWig files for the Genome Browser
+## 8. Assignment QC
+```
+mkdir multiqc/counts
+multiqc htseq -o multiqc/counts
+```
+We can also unify all MultiQC reports:
+```
+mkdir multiqc/full_report
+multiqc fastqc/raw hisat2 htseq -o multiqc/full_report
+```
+
+## 9. BigWig files for the Genome Browser
 ```
 bamCoverage -b hisat2/SRR3480371.sorted.bam -o control_1.bw --normalizeUsing BPM
 bamCoverage -b hisat2/SRR3480372.sorted.bam -o control_2.bw --normalizeUsing BPM
@@ -122,11 +150,11 @@ bamCoverage -b hisat2/SRR3480373.sorted.bam -o treatment_1.bw --normalizeUsing B
 bamCoverage -b hisat2/SRR3480374.sorted.bam -o treatment_2.bw --normalizeUsing BPM
 ```
 
-## 7. Open Igv load GRCh38 genome and search information for the following genes
+## 10. Open Igv load GRCh38 genome and search information for the following genes
 
 * UPF1
 * LPAR2
+* ITPKC
 * SIRT2
-* TPKC
 * EML2
 * JUND
