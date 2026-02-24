@@ -3,6 +3,8 @@
 
 ## 1.Download Raw Data fro SRA:
 
+**NOTE: IN ORDER TO RUN THE EXERCISE IN CLASS WE ARE GOING TO USE A SUBSET OF THE INITIAL FASTQS**
+
 ### GEO DATASET
 
 Links to the samples used in the article: GSE81214 (GEO id)
@@ -32,46 +34,31 @@ The following files are produced:
 
 ## 2.Create a conda environment with all the required tools:
 
+First, create the environment with a fixed Python version (3.9):
 ```
-conda create --name RNAseq python=3.7
+conda create -n RNAseq -c conda-forge -c bioconda python=3.9 -y
 conda activate RNAseq
 ```
 
-### A quality control tool for high throughput sequence data:
+Then, let's add everything we need:
+* **fastqc**: A quality control tool for high throughput sequence data:
+* **hisat2**: Graph-based alignment of next generation sequencing reads to a population of genomes:
+* **samtools**: Tools for dealing with SAM, BAM and CRAM files:
+* **htseq**: HTSeq is a Python library to facilitate processing and analysis of data from high-throughput sequencing (HTS) experiments:
+* **deeptools**: A set of user-friendly tools for normalization and visualzation of deep-sequencing data:
+* **igv**: Integrative Genomics Viewer. Fast, efficient, scalable visualization tool for genomics data and annotations:
 ```
-conda install -c bioconda fastqc
+mamba install fastqc hisat2 samtools htseq deeptools igv -y
 ```
 
-### Graph-based alignment of next generation sequencing reads to a population of genomes:
-```
-conda install -c bioconda hisat2
- ```
-### Tools for dealing with SAM, BAM and CRAM files:
-```
-conda install -c bioconda samtools
-```
-### HTSeq is a Python library to facilitate processing and analysis of data from high-throughput sequencing (HTS) experiments:
-```
-conda install -c bioconda htseq
-```
-### A set of user-friendly tools for normalization and visualzation of deep-sequencing data:
-```
-conda install -c bioconda deeptools
-```
-### Integrative Genomics Viewer. Fast, efficient, scalable visualization tool for genomics data and annotations:
-```
-conda install -c bioconda igv
-```
-### Check that you have everything set:
+Now check that you have everything set:
 ```
 conda list
 ```
 
-**IN ORDER TO RUN THE EXERCISE IN CLASS WE ARE GOING TO USE A SUBSET OF THE INITIAL FASTQS**
-
 ## 3.Alignment of reads with HISAT2:
 
-if reference indexing was not previously done:
+If reference indexing was not previously done:
 ```
 hisat2-build --seed 123 -p 2 REF/chr19_GRCh38.fa REF/chr19_GRCh38 
 ```
@@ -120,6 +107,7 @@ htseq-count --format=bam --stranded=reverse --mode=intersection-nonempty --minaq
 
 htseq-count --format=bam --stranded=reverse --mode=intersection-nonempty --minaqual=10 --type=exon --idattr=gene_id --additional-attr=gene_name hisat2/SRR3480374.sorted.bam REF/subset_gencode.v38.annotation.gtf > htseq/SRR3480374.htseq
 ```
+
 ## 6. BigWig files for the Genome Browser
 ```
 bamCoverage -b hisat2/SRR3480371.sorted.bam -o control_1.bw --normalizeUsing BPM
@@ -127,6 +115,7 @@ bamCoverage -b hisat2/SRR3480372.sorted.bam -o control_2.bw --normalizeUsing BPM
 bamCoverage -b hisat2/SRR3480373.sorted.bam -o treatment_1.bw --normalizeUsing BPM
 bamCoverage -b hisat2/SRR3480374.sorted.bam -o treatment_2.bw --normalizeUsing BPM
 ```
+
 ## 7. Open Igv load GRCh38 genome and search information for the following genes
 
 * UPF1
