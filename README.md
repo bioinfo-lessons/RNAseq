@@ -152,9 +152,9 @@ bamCoverage -b hisat2/SRR3480374.sorted.bam -o treatment_2.bw --normalizeUsing B
 
 ## 10. Open Igv load GRCh38 genome and search information for the following genes
 
-* UPF1
-* LPAR2
-* ITPKC
-* SIRT2
-* EML2
-* JUND
+* **UPF1** → helicase that degrades defective mRNAs via NMD.
+* **LPAR2** → G-protein-coupled receptor regulating cell proliferation and migration.
+* **SIRT2** → deacetylase involved in metabolism, cell cycle, and aging.
+* **ITPKC** → kinase that regulates intracellular calcium signaling.
+* **EML2** → microtubule-associated protein important for mitosis and cytoskeleton.
+* **JUND** → AP-1 transcription factor controlling proliferation and stress response.
