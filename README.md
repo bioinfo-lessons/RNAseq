@@ -9,7 +9,7 @@ cd RNAseq
 
 ## 1.Download Raw Data fro SRA
 
-**NOTE: IN ORDER TO RUN THE EXERCISE IN CLASS WE ARE GOING TO USE A SUBSET OF THE INITIAL FASTQS**
+**NOTE: DO NOT RUN THIS STEP IN CLASS. These commands show how to download the original data from SRA and convert it to FASTQ (more than 40 million reads per sample). In class we will use the reduced FASTQ files (*.subset.fastq) already included in this repository.**
 
 ### GEO DATASET
 
