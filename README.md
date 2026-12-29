@@ -3,7 +3,7 @@
 
 Before starting, clone this repo:
 ```
-git clone git@github.com:bioinfo-lessons/RNAseq.git
+git clone git clone https://github.com/bioinfo-lessons/RNAseq.git
 cd RNAseq
 ```
 
