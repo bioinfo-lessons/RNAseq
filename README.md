@@ -62,7 +62,7 @@ conda list
 Run FastQC:
 ```
 mkdir -p fastqc/raw
-fastqc SRR3480371.subset.fastq SRR3480372.subset.fastq SRR3480373.subset.fastq SRR3480374.subset.fastq -o fastqc/raw
+fastqc SRR3480371.subset.fastq SRR3480372.subset.fastq SRR3480373.subset.fastq SRR3480374.subset.fastq --outdir fastqc/raw
 ```
 Aggregate results using MultiQC:
 ```
