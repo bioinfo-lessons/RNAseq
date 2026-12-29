@@ -40,22 +40,19 @@ The following files are produced:
 
 ## 2.Create a conda environment with all the required tools
 
-First, create the environment with a fixed Python version (3.9):
-```
-conda create -n RNAseq -c conda-forge -c bioconda python=3.9 -y
-conda activate RNAseq
-```
-
-Then, let's add everything we need:
+First, create the environment with a fixed Python version (3.9) and add everything we need:
 * **fastqc**: A quality control tool for high throughput sequence data:
 * **hisat2**: Graph-based alignment of next generation sequencing reads to a population of genomes:
 * **samtools**: Tools for dealing with SAM, BAM and CRAM files:
 * **htseq**: HTSeq is a Python library to facilitate processing and analysis of data from high-throughput sequencing (HTS) experiments:
 * **deeptools**: A set of user-friendly tools for normalization and visualzation of deep-sequencing data:
 * **igv**: Integrative Genomics Viewer. Fast, efficient, scalable visualization tool for genomics data and annotations:
+
 ```
-mamba install fastqc hisat2 samtools htseq deeptools igv multiqc -y
+mamba create -n RNAseq --override-channels -c conda-forge -c bioconda python=3.9 fastqc hisat2 samtools htseq deeptools igv multiqc -y
+conda activate RNAseq
 ```
+
 
 Now check that you have everything set:
 ```
